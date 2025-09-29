@@ -185,6 +185,22 @@
         <h2>ادخل بيانات الشقة</h2>
         <div class="row">
           <div class="col">
+            <label for="unitPrice">سعر المتر</label>
+            <div class="input-wrap">
+              <input id="unitPrice" type="text" placeholder="مثال: 25,000" />
+              <span class="suffix">جنيه/م²</span>
+            </div>
+          </div>
+          <div class="col">
+            <label for="area">المساحة</label>
+            <div class="input-wrap">
+              <input id="area" type="text" placeholder="مثال: 120" />
+              <span class="suffix">م²</span>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
             <label for="price">سعر الشقة</label>
             <div class="input-wrap">
               <input id="price" type="text" placeholder="مثال: 5,000,000" />
@@ -276,6 +292,8 @@
       }
 
       const priceEl = document.getElementById("price");
+      const unitPriceEl = document.getElementById("unitPrice");
+      const areaEl = document.getElementById("area");
       const depositEl = document.getElementById("deposit");
       const yearsEl = document.getElementById("years");
       const resultEl = document.getElementById("result");
@@ -293,12 +311,26 @@
         annualInput.style.display = annualPaymentCb.checked ? "block" : "none";
       });
 
-      [priceEl, depositEl, customMonthlyEl].forEach((el) => {
+      [priceEl, depositEl, customMonthlyEl, unitPriceEl, areaEl].forEach((el) => {
         el.addEventListener("input", () => {
           let val = el.value.replace(/[^\d]/g, "");
           if (val) el.value = formatNumber(parseInt(val));
         });
       });
+
+      function updateTotalFromUnit() {
+        const unit = parseNumber(unitPriceEl.value);
+        const area = parseNumber(areaEl.value);
+        const total = unit * area;
+        if (total > 0) {
+          priceEl.value = formatNumber(total);
+          pricePreview.textContent = `تم حساب السعر: ${formatNumber(total)} جنيه`;
+        } else {
+          pricePreview.textContent = "";
+        }
+      }
+      unitPriceEl.addEventListener("input", updateTotalFromUnit);
+      areaEl.addEventListener("input", updateTotalFromUnit);
 
       function updateDepositSuffix() {
         const type = [...depositTypeEls].find((r) => r.checked).value;
@@ -380,6 +412,8 @@
       resetBtn.addEventListener("click", () => {
         priceEl.value = "";
         depositEl.value = "";
+        unitPriceEl.value = "";
+        areaEl.value = "";
         customMonthlyEl.value = "";
         yearsEl.value = "10";
         pricePreview.textContent = "";
