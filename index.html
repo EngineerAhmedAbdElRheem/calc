@@ -373,21 +373,19 @@
         const months = years * 12;
         const monthly = remaining / months;
 
-        let html = `<div class="kv">
-          <div class="key">سعر الشقة</div><div class="value">${formatNumber(
-            price
-          )} جنيه</div>
-          <div class="key">المقدم</div><div class="value">${formatNumber(
-            deposit
-          )} جنيه</div>
-          <div class="key">المبلغ المتبقي</div><div class="value">${formatNumber(
-            remaining
-          )} جنيه</div>
-          <div class="key">عدد السنين</div><div class="value">${years}</div>
-          <div class="key">القسط الشهري الطبيعي</div><div class="value">${formatNumber(
-            monthly
-          )} جنيه</div>
-        </div>`;
+        const unitInput = parseNumber(unitPriceEl.value);
+        const areaVal = parseNumber(areaEl.value);
+        const unit = unitInput > 0 ? unitInput : (areaVal > 0 && price > 0 ? price / areaVal : 0);
+
+        let rows = "";
+        rows += `<div class=\"key\">سعر المتر</div><div class=\"value\">${unit > 0 ? `${formatNumber(unit)} جنيه/م²` : `—`}</div>`;
+        rows += `<div class=\"key\">سعر الشقة</div><div class=\"value\">${formatNumber(price)} جنيه</div>`;
+        rows += `<div class=\"key\">المقدم</div><div class=\"value\">${formatNumber(deposit)} جنيه</div>`;
+        rows += `<div class=\"key\">المبلغ المتبقي</div><div class=\"value\">${formatNumber(remaining)} جنيه</div>`;
+        rows += `<div class=\"key\">عدد السنين</div><div class=\"value\">${years}</div>`;
+        rows += `<div class=\"key\">القسط الشهري الطبيعي</div><div class=\"value\">${formatNumber(monthly)} جنيه</div>`;
+
+        let html = `<div class=\"kv\">${rows}</div>`;
 
         if (annualPaymentCb.checked) {
           const custom = parseNumber(customMonthlyEl.value);
